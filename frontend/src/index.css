@@ -1,0 +1,194 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* ---------- Palette: #FAEBEF (soft pink) + #333D79 (indigo) ---------- */
+
+/* Login / Forgot / Reset: indigo page, pink card */
+.theme-navy {
+  --page-bg: #333D79;
+  --card-bg: #FAEBEF;
+  --text: #333D79;
+  --muted: rgba(51, 61, 121, 0.72);
+  --accent: #333D79;
+  --accent-text: #FAEBEF;
+  --field-bg: #ffffff;
+  --field-border: rgba(51, 61, 121, 0.25);
+  --card-border: rgba(51, 61, 121, 0.12);
+  --blob-a: #FAEBEF;
+  --blob-b: #5b67b5;
+  --blob-c: #1f2757;
+  --danger-bg: #fde4e8;
+  --danger-text: #b02a37;
+  --success-bg: #dff5e9;
+  --success-text: #146c43;
+}
+
+/* Register: pink page, indigo card */
+.theme-pink {
+  --page-bg: #FAEBEF;
+  --card-bg: #333D79;
+  --text: #FAEBEF;
+  --muted: rgba(250, 235, 239, 0.72);
+  --accent: #FAEBEF;
+  --accent-text: #333D79;
+  --field-bg: rgba(250, 235, 239, 0.08);
+  --field-border: rgba(250, 235, 239, 0.28);
+  --card-border: rgba(250, 235, 239, 0.15);
+  --blob-a: #333D79;
+  --blob-b: #f3c6d2;
+  --blob-c: #8d97d6;
+  --danger-bg: rgba(255, 138, 138, 0.16);
+  --danger-text: #ffc2c2;
+  --success-bg: rgba(110, 231, 168, 0.16);
+  --success-text: #b4f3d3;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: #333D79;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.auth-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--page-bg);
+  overflow: hidden;
+}
+.auth-bg span { position: absolute; border-radius: 50%; filter: blur(100px); opacity: 0.7; }
+.auth-bg .blob-1 { width: 460px; height: 460px; background: var(--blob-a); top: -140px; left: -120px; }
+.auth-bg .blob-2 { width: 420px; height: 420px; background: var(--blob-b); top: 35%; right: -120px; }
+.auth-bg .blob-3 { width: 500px; height: 500px; background: var(--blob-c); bottom: -200px; left: 10%; }
+
+.auth-card {
+  width: 100%;
+  max-width: 460px;
+  background: var(--card-bg);
+  color: var(--text);
+  border: 1px solid var(--card-border);
+  border-radius: 24px;
+  padding: 2.2rem 2.2rem 1.8rem;
+  box-shadow: 0 25px 60px rgba(20, 24, 60, 0.35);
+  animation: rise 0.5s ease both;
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.auth-icon {
+  width: 64px; height: 64px;
+  border-radius: 18px;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 1rem;
+  font-size: 1.8rem;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+}
+.auth-icon.danger  { color: var(--danger-text);  background: var(--danger-bg);  border-color: var(--danger-text); }
+.auth-icon.success { color: var(--success-text); background: var(--success-bg); border-color: var(--success-text); }
+
+.auth-title    { font-weight: 700; font-size: 1.7rem; text-align: center; margin-bottom: 0.35rem; }
+.auth-subtitle { color: var(--muted); text-align: center; font-size: 0.95rem; margin-bottom: 1.8rem; }
+
+.auth-card .form-label { font-weight: 600; font-size: 0.95rem; margin-bottom: 0.4rem; }
+
+.auth-card .form-control {
+  background: var(--field-bg);
+  border: 1px solid var(--field-border);
+  color: var(--text);
+  padding: 0.8rem 1rem;
+  border-radius: 12px;
+}
+.auth-card .input-group > .form-control:not(:last-child) { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.auth-card .form-control::placeholder { color: var(--muted); opacity: 0.6; }
+.auth-card .form-control:focus {
+  background: var(--field-bg);
+  color: var(--text);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 0.2rem color-mix(in srgb, var(--accent) 20%, transparent);
+}
+
+
+
+.auth-link { color: var(--muted); text-decoration: none; font-size: 0.95rem; }
+.auth-link:hover { color: var(--text); }
+.auth-link-strong { color: var(--text); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.auth-link-strong:hover { color: var(--text); opacity: 0.8; }
+
+.auth-divider { border-top: 1px solid var(--card-border); margin: 1.4rem 0 1.2rem; }
+
+.glass-alert {
+  border-radius: 12px;
+  padding: 0.75rem 1rem;
+  font-size: 0.9rem;
+  display: flex; gap: 0.6rem; align-items: flex-start;
+  margin-bottom: 1.2rem;
+}
+.glass-alert.danger  { background: var(--danger-bg);  border: 1px solid var(--danger-text);  color: var(--danger-text); }
+.glass-alert.success { background: var(--success-bg); border: 1px solid var(--success-text); color: var(--success-text); }
+
+.strength { height: 6px; border-radius: 6px; background: var(--field-border); overflow: hidden; margin-top: 0.6rem; }
+.strength > div { height: 100%; transition: width 0.3s, background 0.3s; }
+
+.stepper { display: flex; justify-content: center; gap: 0.5rem; margin-bottom: 1.4rem; }
+.stepper .dot { width: 28px; height: 6px; border-radius: 6px; background: var(--field-border); }
+.stepper .dot.active { background: var(--accent); }
+
+@media (max-width: 480px) {
+  .auth-card { padding: 1.6rem 1.25rem; border-radius: 20px; }
+  .auth-title { font-size: 1.5rem; }
+}
+
+/* ---------- Buttons ----------
+   Bootstrap's .btn:hover overrides plain colours, so we set Bootstrap's own
+   CSS variables. This keeps normal / hover / active / focus / disabled visible. */
+.auth-card .btn-main {
+  --bs-btn-color: var(--accent-text);
+  --bs-btn-bg: var(--accent);
+  --bs-btn-border-color: var(--accent);
+  --bs-btn-hover-color: var(--accent-text);
+  --bs-btn-hover-bg: color-mix(in srgb, var(--accent) 80%, var(--accent-text));
+  --bs-btn-hover-border-color: color-mix(in srgb, var(--accent) 80%, var(--accent-text));
+  --bs-btn-active-color: var(--accent-text);
+  --bs-btn-active-bg: color-mix(in srgb, var(--accent) 70%, var(--accent-text));
+  --bs-btn-active-border-color: color-mix(in srgb, var(--accent) 70%, var(--accent-text));
+  --bs-btn-disabled-color: var(--accent-text);
+  --bs-btn-disabled-bg: var(--accent);
+  --bs-btn-disabled-border-color: var(--accent);
+  --bs-btn-focus-shadow-rgb: 51, 61, 121;
+  font-weight: 600;
+  padding: 0.85rem;
+  border-radius: 12px;
+  width: 100%;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+.auth-card .btn-main:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(20, 24, 60, 0.3);
+}
+.auth-card .btn-main:active:not(:disabled) { transform: translateY(0); box-shadow: none; }
+.auth-card .btn-main:disabled { opacity: 0.65; cursor: not-allowed; }
+.auth-card .btn-main:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  outline-offset: 2px;
+}
+
+/* Show / hide password eye button */
+.auth-card .btn-eye {
+  --bs-btn-color: var(--muted);
+  --bs-btn-bg: var(--field-bg);
+  --bs-btn-border-color: var(--field-border);
+  --bs-btn-hover-color: var(--text);
+  --bs-btn-hover-bg: var(--field-bg);
+  --bs-btn-hover-border-color: var(--field-border);
+  --bs-btn-active-color: var(--text);
+  --bs-btn-active-bg: var(--field-bg);
+  --bs-btn-active-border-color: var(--field-border);
+  border-left: 0;
+  border-radius: 0 12px 12px 0;
+}
+.auth-card .btn-eye:hover { color: var(--text); }
